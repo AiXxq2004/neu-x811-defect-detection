@@ -17,6 +17,9 @@
     (hf auth login / modelscope 本地缓存)。
   - 暂存目录 model_release/_staging/<target>/ 里权重用硬链接(失败则复制), 上传成功后自动删除。
   - 目标仓库均为公开; 魔搭许可证设为 GPL-3.0, HF 读模型卡 front matter (gpl-3.0)。
+  - HF 默认禁用 Xet (--xet 可开启; 本机网络下 Xet 会卡在 0 B/s), 并使用 upload_large_folder
+    逐文件上传: 单文件失败自动重试, 进度写入 <stage>/.cache/huggingface/upload/,
+    中断后重跑同一命令即可断点续传。--hf-mode folder 可退回旧的单次 commit 方式。
 """
 import argparse
 import hashlib
@@ -63,11 +66,20 @@ def link_or_copy(src: Path, dst: Path):
 
 
 def prepare_stage(target: str) -> Path:
-    """生成某个平台的上传目录: 2 个权重 + LICENSE + README.md + .gitattributes。"""
+    """生成某个平台的上传目录: 2 个权重 + LICENSE + README.md + .gitattributes。
+
+    重复执行时保留 `.cache/`(HF 断点续传元数据), 只刷新其余文件。
+    """
     dst = STAGE_ROOT / target
     if dst.exists():
-        shutil.rmtree(dst)
-    dst.mkdir(parents=True)
+        for child in dst.iterdir():
+            if child.name == ".cache":
+                continue
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+    dst.mkdir(parents=True, exist_ok=True)
 
     card = (CARD_DIR / "README.md").read_text(encoding="utf-8")
     front, body = split_front_matter(card)
@@ -101,7 +113,7 @@ def env_token(*names):
     return None
 
 
-def upload_hf(repo_id: str, stage: Path, token, message: str):
+def upload_hf(repo_id: str, stage: Path, token, message: str, mode: str = "large"):
     try:
         from huggingface_hub import HfApi
     except ImportError:
@@ -110,10 +122,27 @@ def upload_hf(repo_id: str, stage: Path, token, message: str):
     me = api.whoami()
     print(f"HF 登录账号: {me.get('name')}")
     api.create_repo(repo_id=repo_id, repo_type="model", private=False, exist_ok=True)
-    commit = api.upload_folder(
-        repo_id=repo_id, repo_type="model", folder_path=str(stage), commit_message=message
-    )
-    print(f"[HF] 完成: https://huggingface.co/{repo_id}  ({getattr(commit, 'commit_id', commit)})")
+    if mode == "large":
+        # 逐文件上传 + 自动重试; 单文件完成后把状态写入 <stage>/.cache/huggingface/upload/,
+        # 中断后重跑同一命令会跳过已完成文件, 不再从头重传。
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            api.upload_large_folder(
+                repo_id=repo_id,
+                repo_type="model",
+                folder_path=str(stage),
+                num_workers=2,
+                print_report=True,
+                print_report_every=30,
+            )
+        print(f"[HF] 完成: https://huggingface.co/{repo_id}")
+    else:
+        commit = api.upload_folder(
+            repo_id=repo_id, repo_type="model", folder_path=str(stage), commit_message=message
+        )
+        print(f"[HF] 完成: https://huggingface.co/{repo_id}  ({getattr(commit, 'commit_id', commit)})")
 
 
 def upload_modelscope(repo_id: str, stage: Path, token, message: str):
@@ -170,11 +199,22 @@ def main():
     ap.add_argument("--hf-token", default=None, help="默认读环境变量 HF_TOKEN / HUGGING_FACE_HUB_TOKEN")
     ap.add_argument("--ms-token", default=None, help="默认读环境变量 MODELSCOPE_API_TOKEN / MODELSCOPE_SDK_TOKEN")
     ap.add_argument("--message", default="Add NEU-X811 steel surface defect detection weights and model card")
+    ap.add_argument(
+        "--hf-mode",
+        choices=["large", "folder"],
+        default="large",
+        help="HF 上传方式: large=逐文件上传, 失败自动重试且可断点续传(默认); folder=单次 commit, 失败需整包重传",
+    )
+    ap.add_argument("--xet", action="store_true", help="允许使用 hf_xet 传输（默认禁用，本机网络下 Xet 曾卡在 0 B/s）")
     ap.add_argument("--dry-run", action="store_true", help="只生成暂存目录并核对哈希，不上传")
     ap.add_argument("--keep-stage", action="store_true", help="上传成功后保留暂存目录")
     args = ap.parse_args()
 
     targets = ["hf", "modelscope"] if args.target == "both" else [args.target]
+    # 必须在 import huggingface_hub 之前设置（constants 在导入时读取该环境变量）
+    if "hf" in targets and not args.xet:
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        print("HF 传输: 已禁用 Xet (LFS 直传); 如需启用请加 --xet")
     hf_token = args.hf_token or env_token("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN")
     ms_token = args.ms_token or env_token("MODELSCOPE_API_TOKEN", "MODELSCOPE_SDK_TOKEN")
 
@@ -187,13 +227,18 @@ def main():
         repo_id = resolve_repo_id(t, args, token)
         print(f"  目标仓库: {repo_id}")
         if args.dry_run:
-            print(f"  [dry-run] 不上传（将上传 {len(list(stage.iterdir()))} 个文件）")
+            print(f"  [dry-run] 不上传（将上传 {sum(1 for p in stage.iterdir() if p.name != '.cache')} 个文件）")
             continue
         if not token and not args.dry_run:
             hint = "hf auth login" if t == "hf" else "export MODELSCOPE_API_TOKEN=..."
             print(f"  [提示] 未检测到 {label} 令牌环境变量，尝试使用本机登录态；失败请先 {hint}")
         if t == "hf":
-            upload_hf(repo_id, stage, token, args.message)
+            try:
+                upload_hf(repo_id, stage, token, args.message, args.hf_mode)
+            except Exception as e:
+                print(f"[HF] 上传中断: {type(e).__name__}: {e}")
+                print("  进度已保存在暂存目录的 .cache 中；网络恢复后重跑同一条命令即可续传（已完成的文件不会重传）。")
+                sys.exit(1)
         else:
             upload_modelscope(repo_id, stage, token, args.message)
         if not args.keep_stage:
