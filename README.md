@@ -71,6 +71,8 @@ gh release download v1.0.0 -R AiXxq2004/neu-x811-defect-detection -D weights/tra
 # 或手动把两个 .pt 放进 weights/trained/
 ```
 
+> 多平台托管：模型卡见 [model_release/README.md](model_release/README.md)，可用 `model_release/upload.py` 把权重与模型卡同步到魔搭 ModelScope 或 Hugging Face Hub（`--dry-run` 可先演练）。
+
 ### 3. 本地运行 Gradio 界面
 
 ```bash
@@ -142,6 +144,7 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 │   ├── start.sh / start_ft.sh / start_b.sh
 │   └── README_FT.md
 ├── results/                    各实验评估报告（report.md / summary.json / csv 与图表）
+├── model_release/              模型卡（ModelScope / Hugging Face 通用）与 upload.py 同步脚本
 ├── 模型指标对比汇报/            汇报 PPT 与逐配置折线素材
 └── docs/
     ├── ModelScope.md           魔搭 DSW-CPU 运行说明
