@@ -1,0 +1,42 @@
+# NEU-DET 灰度表面增强版超参（配合 finetune.py --aug aug 使用）。
+# 只改训练期在线增强，优化器/loss/检测阈值等与 hyp.neu.yaml 保持一致。
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+box: 0.05
+cls: 0.5
+cls_pw: 1.0
+obj: 1.0
+obj_pw: 1.0
+iou_t: 0.20
+anchor_t: 4.0
+fl_gamma: 0.0
+# NEU-DET 是灰度复制成三通道，hue/saturation 无意义，只留亮度
+hsv_h: 0.0
+hsv_s: 0.0
+hsv_v: 0.4
+# 不旋转：旋转会让轴对齐框变大、标签变松，反而伤 mAP50-95
+degrees: 0.0
+translate: 0.15
+scale: 0.45
+shear: 0.0
+perspective: 0.0
+# 表面缺陷没有固定上下方向，新增垂直翻转
+flipud: 0.5
+fliplr: 0.5
+mosaic: 0.5
+mixup: 0.0
+copy_paste: 0.0
+# 灰度光度增强（augment_ft.py 读取并生效；p=触发概率，r=幅度，std=噪声标准差/255）
+ga_gamma_p: 0.30
+ga_gamma_r: 0.25
+ga_contrast_p: 0.30
+ga_contrast_r: 0.25
+ga_blur_p: 0.05
+ga_blur_sigma: 0.8
+ga_noise_p: 0.05
+ga_noise_std: 4.0

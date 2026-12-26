@@ -1,0 +1,50 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', flexDirection: 'column', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', color: '#26282E' }}>
+    <Box style={{ height: 82, flexDirection: 'column' }}>
+        <Text style={{ marginTop: 8, fontFamily: '腾讯体 W7', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.2 }}>ft1 过采样龟裂：龟裂召回 +11.6 个点，整体精确率被拉低 6.1</Text>
+        <Box style={{ marginTop: 20, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ marginTop: 22, height: 496, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ height: 80, flexDirection: 'row', gap: 20 }}>
+            <Box style={{ width: 275, height: 80, background: '#EAF0F6', borderRadius: 8, padding: '0 14px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#4A73A8', lineHeight: 1.3 }}>mAP50</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#5B6470', lineHeight: 1.3 }}>较 e40 +1.13</Text>
+                </Box>
+                <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.1 }}>71.54</Text>
+            </Box>
+            <Box style={{ width: 275, height: 80, background: '#EAF0F6', borderRadius: 8, padding: '0 14px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#4A73A8', lineHeight: 1.3 }}>mAP50-95</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#5B6470', lineHeight: 1.3 }}>较 e40 −0.21</Text>
+                </Box>
+                <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.1 }}>36.82</Text>
+            </Box>
+            <Box style={{ width: 275, height: 80, background: '#EAF0F6', borderRadius: 8, padding: '0 14px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#4A73A8', lineHeight: 1.3 }}>龟裂召回 R</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#5B6470', lineHeight: 1.3 }}>较 e40 +11.6</Text>
+                </Box>
+                <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.1 }}>36.2%</Text>
+            </Box>
+            <Box style={{ width: 275, height: 80, background: '#234B80', borderRadius: 8, padding: '0 14px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#C9D6E4', lineHeight: 1.3 }}>整体精确率 P</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#C9D6E4', lineHeight: 1.3 }}>较 e40 −6.1</Text>
+                </Box>
+                <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>66.2%</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 1160, height: 341, justifyContent: 'center', alignItems: 'center' }}>
+            <Image src="assets/ft1_wide.png" style={{ width: 1150, height: 341 }} />
+        </Box>
+        <Box style={{ height: 51, background: '#EAF0F6', borderRadius: 8, padding: '0 16px', justifyContent: 'center' }}>
+            <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#26282E', lineHeight: 1.4 }}><span style={{ fontFamily: '腾讯体 W7', fontWeight: 'bold', color: '#1A3358' }}>所以呢　</span>过采样把龟裂召回从 24.6% 拉到 36.2%，代价是精确率跌 6.1 个点：只靠堆正样本换得到召回，换不到框质量。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>测试集 180 张 / 429 框 · L320（352 输入）· NMS IoU 0.60 · multi_label=1 · P/R 取 conf 0.13 · 数据：sweep_test</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>04 / 12</Text>
+    </Box>
+</Slide>

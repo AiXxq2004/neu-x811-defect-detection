@@ -1,0 +1,56 @@
+NEU-DET 数据集划分报告
+============================================================
+随机种子：42
+划分比例：70% / 15% / 15%
+
+一、数据集划分统计
+------------------------------------------------------------
+TRAIN：1260 张图片
+VAL：270 张图片
+TEST：270 张图片
+
+图片总数：1800
+目标框总数：4189
+
+二、各类别图片分布
+------------------------------------------------------------
+crazing            Train：210  Val：45   Test：45
+inclusion          Train：210  Val：45   Test：45
+patches            Train：210  Val：45   Test：45
+pitted_surface     Train：210  Val：45   Test：45
+rolled-in_scale    Train：210  Val：45   Test：45
+scratches          Train：210  Val：45   Test：45
+
+三、各数据集目标框分布
+------------------------------------------------------------
+
+TRAIN：
+  crazing: 483
+  inclusion: 690
+  patches: 611
+  pitted_surface: 300
+  rolled-in_scale: 433
+  scratches: 382
+  目标框总数：2899
+
+VAL：
+  crazing: 107
+  inclusion: 170
+  patches: 133
+  pitted_surface: 68
+  rolled-in_scale: 93
+  scratches: 90
+  目标框总数：661
+
+TEST：
+  crazing: 99
+  inclusion: 151
+  patches: 137
+  pitted_surface: 64
+  rolled-in_scale: 102
+  scratches: 76
+  目标框总数：629
+
+四、检查结论
+------------------------------------------------------------
+数据集划分数量检查通过！

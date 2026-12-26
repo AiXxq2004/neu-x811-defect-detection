@@ -1,0 +1,25 @@
+# 构建上下文只需要发布推理相关内容（排除数据、历史结果、归档文件）
+.git
+.gitignore
+.gitattributes
+
+.idea
+.impeccable
+.workbuddy
+
+datasets
+cloud_results
+runs
+results
+docs
+data
+模型指标对比汇报
+project_configs
+yolov5x_811
+weights/*.pt
+
+**/__pycache__
+**/*.pyc
+**/*.md
+*.zip
+*.miora

@@ -1,0 +1,38 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', flexDirection: 'column', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', color: '#26282E' }}>
+    <Box style={{ height: 82, flexDirection: 'column' }}>
+        <Text style={{ marginTop: 8, fontFamily: '腾讯体 W7', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.2 }}>v2 低 lr 微调：mAP50 72.41，四组基线里指标最均衡</Text>
+        <Box style={{ marginTop: 20, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ marginTop: 22, height: 496, flexDirection: 'row', gap: 24 }}>
+        <Box style={{ width: 300, height: 496, background: '#1A3358', borderRadius: 12, padding: '24px 22px', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <Box style={{ flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontFamily: '腾讯体 W3', fontSize: 15, color: '#82A1C4', letterSpacing: 1, lineHeight: 1.3 }}>基线微调 · 4 组基线之一</Text>
+                <Text style={{ fontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.35 }}>v2 低 lr 微调</Text>
+            </Box>
+            <Box style={{ flexDirection: 'column', gap: 18 }}>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 15, color: '#C9D6E4', lineHeight: 1.3 }}>mAP50</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>72.41</Text>
+                </Box>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 15, color: '#C9D6E4', lineHeight: 1.3 }}>mAP50-95</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>37.83</Text>
+                </Box>
+                <Box style={{ flexDirection: 'column', gap: 2 }}>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 15, color: '#C9D6E4', lineHeight: 1.3 }}>龟裂召回 R</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>45.4%</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#FFFFFF', lineHeight: 1.55 }}><span style={{ fontFamily: '腾讯体 W7', fontWeight: 'bold', color: '#82A1C4' }}>所以呢　</span>低 lr 已把精度收住；继续压 lr 提不动分，要换分辨率或换策略。</Text>
+        </Box>
+        <Box style={{ width: 836, height: 496, justifyContent: 'center', alignItems: 'center' }}>
+            <Image src="assets/v2_big.png" style={{ width: 836, height: 464 }} />
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>测试集 180 张 / 429 框 · L320（352 输入）· NMS IoU 0.60 · multi_label=1 · P/R 取 conf 0.13 · 数据：sweep_test</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>05 / 12</Text>
+    </Box>
+</Slide>

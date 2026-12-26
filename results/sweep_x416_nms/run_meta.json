@@ -1,0 +1,46 @@
+{
+  "time": "2026-12-25 17:01:08",
+  "device": "cuda:0",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "n_img": 180,
+  "n_box": 440,
+  "split": "val",
+  "weights": {
+    "x416": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x416_ft_v2_results\\runs\\x416_ft_v2\\weights\\best.pt"
+  },
+  "imgsz": [
+    320
+  ],
+  "square": [
+    320
+  ],
+  "iou": [
+    0.45,
+    0.55,
+    0.6,
+    0.65,
+    0.7
+  ],
+  "ml": [
+    0,
+    1
+  ],
+  "figures": [
+    [
+      "fig_legacy_imgsz.png",
+      "旧口径输入尺寸扫描"
+    ],
+    [
+      "fig_square_imgsz.png",
+      "纯方形输入尺寸扫描"
+    ],
+    [
+      "fig_iou_scan.png",
+      "NMS IoU 扫描"
+    ],
+    [
+      "fig_conf_curves.png",
+      "置信度阈值曲线"
+    ]
+  ]
+}

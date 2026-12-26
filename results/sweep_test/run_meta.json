@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-25 11:09:06",
+  "device": "cpu",
+  "device_name": "CPU",
+  "n_img": 180,
+  "n_box": 429,
+  "split": "test",
+  "weights": {
+    "e40": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x320_cpu_e40_results\\runs\\x320_cpu_e40\\weights\\best.pt",
+    "ft1": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x320_ft_crazing_results\\runs\\x320_ft_crazing\\weights\\best.pt",
+    "v2": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x320_ft_crazing_v2_results\\runs\\x320_ft_crazing_v2\\weights\\best.pt"
+  },
+  "imgsz": [
+    320
+  ],
+  "square": [],
+  "iou": [
+    0.6
+  ],
+  "ml": [
+    1
+  ],
+  "figures": []
+}

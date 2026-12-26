@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px 60px 60px 60px', flexDirection: 'column', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', color: '#26282E' }}>
+    <Box style={{ height: 82, flexDirection: 'column' }}>
+        <Text style={{ marginTop: 8, fontFamily: '腾讯体 W7', fontSize: 32, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.2 }}>结论：精度优先用双模型融合，单次前向退回 x416，下一步补龟裂框质量</Text>
+        <Box style={{ marginTop: 20, height: 1, background: '#D3DBE5' }} />
+    </Box>
+
+    <Box style={{ marginTop: 22, height: 496, flexDirection: 'column', gap: 12 }}>
+        <Box style={{ height: 440, flexDirection: 'row', gap: 24 }}>
+            <Box style={{ width: 420, height: 440, flexDirection: 'column', gap: 14 }}>
+                <Box style={{ height: 137, background: '#F5F8FB', borderRadius: 10, padding: '12px 14px', flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.3 }}>① 增益从哪来</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#26282E', lineHeight: 1.48 }}>分辨率+龟裂微调：mAP50 70.41→73.45；再加 TTA+WBF 到 75.92–76.46。</Text>
+                </Box>
+                <Box style={{ height: 137, background: '#F5F8FB', borderRadius: 10, padding: '12px 14px', flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.3 }}>② 龟裂仍是最难</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#26282E', lineHeight: 1.48 }}>九组龟裂 AP50 仅 37.8–51.1、AP50-95 ≤16.7：召回可买，框贴合度难买。</Text>
+                </Box>
+                <Box style={{ height: 137, background: '#F5F8FB', borderRadius: 10, padding: '12px 14px', flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#1A3358', lineHeight: 1.3 }}>③ 选型看前向次数</Text>
+                    <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#26282E', lineHeight: 1.48 }}>1 次 x416 (73.45)；2 次方案B / x416cr+TTA；4 次双模型融合 76.34。</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 716, height: 440, background: '#FFFFFF' }}>
+                <Chart
+                    style={{ width: 716, height: 440 }}
+                    chartType='barChart'
+                    barDirection='bar'
+                    grouping='clustered'
+                    title='九组配置整体指标（%，测试集）'
+                    titleColor='#1A3358'
+                    showLegend={true}
+                    showDataLabels={true}
+                    legendColor='#26282E'
+                    axisColor='#5B6470'
+                    dataLabelColor='#26282E'
+                    colors={['#234B80', '#82A1C4']}
+                    data={[
+                        ['配置', 'mAP50', 'mAP50-95'],
+                        ['e40 基线', 70.41, 37.03],
+                        ['ft1 过采样', 71.54, 36.82],
+                        ['v2 低lr', 72.41, 37.83],
+                        ['mosaic02', 72.77, 37.81],
+                        ['x416 单模型', 73.45, 39.39],
+                        ['x416cr 单模型', 73.28, 39.18],
+                        ['方案B x416+TTA', 75.92, 40.35],
+                        ['x416cr+TTA', 76.46, 40.74],
+                        ['双模型融合', 76.34, 40.84],
+                    ]}
+                />
+            </Box>
+        </Box>
+        <Box style={{ height: 44, background: '#EAF0F6', borderRadius: 8, padding: '0 16px', justifyContent: 'center' }}>
+            <Text style={{ fontFamily: '腾讯体 W3', fontSize: 19, color: '#26282E', lineHeight: 1.4 }}><span style={{ fontFamily: '腾讯体 W7', fontWeight: 'bold', color: '#1A3358' }}>所以呢　</span>上线用双模型融合做精度档、x416 单模型做实时档，共用同一套按类阈值；下一步转龟裂重标小样本验证与 512 训练。</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontFamily: '腾讯体 W3', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>测试集 180 张 / 429 框 · L320（352 输入）· NMS IoU 0.60 · multi_label=1 · 数据：sweep_test / ensemble_test_x416cr</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#6B7480', lineHeight: 1.4 }}>12 / 12</Text>
+    </Box>
+</Slide>

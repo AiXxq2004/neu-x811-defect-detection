@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地大文件（不进 Git；权重见 GitHub Release）
+datasets/
+cloud_results/
+runs/
+weights/trained/*.pt
+*.zip
+
+# 工具 / IDE
+.idea/
+.vscode/
+.impeccable/
+.workbuddy/
+.cache/
+.slidep/
+*.miora
+write-progress.jsonl
+
+# 运行产物
+.gradio/
+flagged/
+*.log
+.DS_Store
+Thumbs.db

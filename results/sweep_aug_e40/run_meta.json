@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-25 10:50:57",
+  "device": "cuda:0",
+  "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "n_img": 180,
+  "n_box": 440,
+  "split": "val",
+  "weights": {
+    "e40": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x320_cpu_e40_results\\runs\\x320_cpu_e40\\weights\\best.pt",
+    "aug_e40": "D:\\Aicbl\\CV_Project\\cloud_results\\YOLOv5x_811\\x320_ft_aug_e40_results\\runs\\x320_ft_aug_e40\\weights\\best.pt"
+  },
+  "imgsz": [
+    320
+  ],
+  "square": [],
+  "iou": [
+    0.6
+  ],
+  "ml": [
+    1
+  ],
+  "figures": []
+}
