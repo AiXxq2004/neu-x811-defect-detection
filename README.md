@@ -142,37 +142,46 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 ├── README.md
 ├── LICENSE                     GPL-3.0（继承自 YOLOv5）
 ├── Dockerfile / .dockerignore
+├── .gitignore / .gitattributes
 ├── .github/workflows/docker-publish.yml   CI：构建并推送镜像到 Docker Hub
 ├── requirements.txt
 ├── data/split.csv              固定 8:1:1 划分（1440 / 180 / 180）
-├── examples/                   六类缺陷示例图（来自测试集）
-├── weights/trained/            发布权重（从 Release 下载，不入 Git）
-├── project_scripts/
+├── examples/                   六类缺陷示例图（来自测试集，6 张）
+├── project_configs/NEU-DET.yaml   数据集配置（类别名与路径）
+├── weights/
+│   ├── README.md               权重说明与下载方式
+│   └── trained/                发布权重放置目录（.pt 不入 Git，从 Release 下载）
+├── project_scripts/            推理 / 评估 / 数据与绘图脚本（19 个 .py）
 │   ├── app_gradio.py           Gradio 交互界面
 │   ├── predict_b.py            方案B / 单模型命令行推理与 --verify 复现
 │   ├── ensemble_eval.py        按类阈值 / WBF / 翻转 TTA 融合评估
-│   ├── sweep_infer.py          输入尺寸 × NMS IoU × 置信度扫描
+│   ├── evaluate_test.py / sweep_infer.py    测试集评估、输入尺寸 × NMS IoU × 置信度扫描
 │   ├── convert_voc_to_yolo.py  NEU-DET XML → YOLO 标签
 │   ├── split_dataset.py        分层划分
-│   ├── plot_model_metrics.py   九配置六类折线图
-│   ├── plot_model_metrics_ppt.py / plot_progress.py
-│   ├── reanno_check.py         龟裂重标小样本核对工具
-│   ├── diag_map.py / cr7_generalize.py / cr7_compare.py / sweep 相关历史消融脚本
-│   └── ...
-├── yolov5/                     YOLOv5 v7.0 框架源码（上游获取，不入 Git；Docker 构建时自动拉取）
+│   ├── plot_model_metrics.py / plot_model_metrics_ppt.py / plot_progress.py   折线图与进度图
+│   ├── inspect_dataset.py / visualize_labels.py / reanno_check.py   数据核对与可视化
+│   ├── modelscope_run.py / monitor_cloud.py / train_baseline.py   云端训练辅助
+│   └── diag_map.py / cr7_generalize.py / cr7_compare.py   历史消融脚本
 ├── yolov5x_811/                本项目的训练 / 微调 / 推理 / 打包脚本与说明
-│   ├── run.py / finetune.py / prepare.py
+│   ├── run.py / finetune.py / prepare.py / augment_ft.py
+│   ├── hyp.neu.yaml / hyp.neu_aug.yaml / requirements-cloud.txt
 │   ├── start.sh / start_ft.sh / start_b.sh
-│   └── README_FT.md
+│   └── README.md / README_FT.md
 ├── results/                    各实验评估报告（report.md / summary.json / csv 与图表）
+│   ├── gradio_preview/         README 展示用的三张检测结果图
+│   ├── model_metrics_test_lines/   九组配置六类指标折线图
+│   ├── ensemble_test_x416cr/   双模型融合测试集评估
+│   ├── sweep_*/                各配置推理扫描结果（阈值 / NMS / 输入尺寸）
+│   ├── training_performance/   训练过程曲线
+│   └── ...
 ├── model_release/              模型卡（ModelScope / Hugging Face 通用）与 upload.py 同步脚本
 ├── 模型指标对比汇报/            汇报 PPT 与逐配置折线素材
 └── docs/
     ├── ModelScope.md           魔搭 DSW-CPU 运行说明
-    └── history/                过程记录（交接文档、训练讲解页、验证记录等）
+    └── history/                过程记录（交接文档、讲解页、验证记录、evidence/ 截图等）
 ```
 
-> 说明：历史消融脚本（如 `diag_map.py`、`cr7_*.py`、`sweep_infer.py` 中的 ft1/v2 权重）默认指向未随仓库分发的历史实验权重，仅作方法参考，需用参数显式指定权重路径。`docs/history/` 中的记录保留了当时的相对链接，指向已归档的实验目录。
+> 说明：`yolov5/`（YOLOv5 v7.0 推理框架源码）**不在本仓库中**，按「快速开始」第 1 步克隆到本地即可（Docker 构建时也会自动拉取）。历史消融脚本（如 `diag_map.py`、`cr7_*.py`、`sweep_infer.py` 中的 ft1/v2 权重）默认指向未随仓库分发的历史实验权重，仅作方法参考，需用参数显式指定权重路径。`docs/history/` 中的记录保留了当时的相对链接，指向已归档的实验目录。
 
 ## 数据与训练
 
