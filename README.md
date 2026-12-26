@@ -71,7 +71,15 @@ gh release download v1.0.0 -R AiXxq2004/neu-x811-defect-detection -D weights/tra
 # 或手动把两个 .pt 放进 weights/trained/
 ```
 
-> 多平台托管：模型卡见 [model_release/README.md](model_release/README.md)，可用 `model_release/upload.py` 把权重与模型卡同步到魔搭 ModelScope 或 Hugging Face Hub（`--dry-run` 可先演练）。
+> **多平台下载**（三处权重与模型卡一致，SHA256 见 [model_release/README.md](model_release/README.md)）：
+>
+> | 平台 | 地址 |
+> |---|---|
+> | 魔搭 ModelScope | <https://modelscope.cn/models/AiCBL2004/neu-x811-defect-detection> |
+> | Hugging Face | <https://huggingface.co/AiCBL/neu-x811-defect-detection> |
+> | GitHub Release | <https://github.com/AiXxq2004/neu-x811-defect-detection/releases/tag/v1.0.0> |
+>
+> 可用 `model_release/upload.py` 把权重与模型卡重新同步到魔搭 / Hugging Face（`--dry-run` 可先演练）。
 
 ### 3. 本地运行 Gradio 界面
 
