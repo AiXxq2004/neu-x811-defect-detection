@@ -85,15 +85,13 @@ python project_scripts/predict_b.py --source examples/crazing_11.jpg --conf-craz
 ### 3. Docker
 
 ```bash
-# 构建（在项目根目录；需先按第 1 步准备权重）
+# 在项目根目录构建（需先按第 1 步准备权重）
 docker build -t neu-x811-defect-detection:latest .
+# 运行后打开 http://127.0.0.1:7860
 docker run --rm -p 7860:7860 neu-x811-defect-detection:latest
-
-# 或使用 Docker Hub 上发布的镜像（镜像发布后可用）
-docker run --rm -p 7860:7860 <DOCKERHUB_USER>/neu-x811-defect-detection:latest
 ```
 
-镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，约 1.2 GB），容器内运行同一 Gradio 界面，端口 7860。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
+镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，约 1.2 GB），容器内运行同一 Gradio 界面，端口 7860；镜像只用于本机/内网运行，未推送到任何公共镜像仓库。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
 
 ### 4. 复现评估
 
