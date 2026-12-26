@@ -21,7 +21,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # 先装 CPU 版 torch / torchvision，避免拉取 CUDA 大包
-RUN pip install --index-url https://download.pytorch.org/whl/cpu \
+# 注意: --extra-index-url 提供构建依赖(flit_core 等); torch 仍选 2.7.1+cpu(本地版本号优先)
+RUN pip install --no-cache-dir \
+        --index-url https://download.pytorch.org/whl/cpu \
+        --extra-index-url https://pypi.org/simple \
         torch==2.7.1 torchvision==0.22.1
 
 COPY requirements.txt ./

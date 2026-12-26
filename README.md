@@ -73,7 +73,7 @@ python project_scripts/app_gradio.py   # 浏览器打开 http://127.0.0.1:7860
 - 上传 / 拖拽 / 粘贴图片后自动检测，输出带框结果、按类统计表与逐帧明细；示例图来自 `examples/`（测试集每类一张）。
 - 可选配置：双模型融合（默认，4 次前向）、方案B（2 次）、单模型 x416（1 次）；两个阈值滑块对应龟裂与其余五类。
 - 命令行参数：`--host 0.0.0.0`（局域网访问）、`--port`、`--share`（临时公网链接）、`--selftest`（只跑推理自检）。
-- 测速参考：RTX 4050 Laptop GPU 上单模型约 20–25 ms/张、方案B 约 45 ms、双模型融合约 0.1 s；CPU 上双模型融合约 0.9 s/张。
+- 测速参考：RTX 4050 Laptop GPU 上单模型约 20–25 ms/张、方案B 约 45 ms、双模型融合约 0.1 s；CPU 上双模型融合约 0.9 s/张（多核），Docker 容器（2 vCPU）实测约 2.8–3 s/张。
 
 命令行推理（不启动界面）：
 
@@ -91,7 +91,7 @@ docker build -t neu-x811-defect-detection:latest .
 docker run --rm -p 7860:7860 neu-x811-defect-detection:latest
 ```
 
-镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，约 1.2 GB），容器内运行同一 Gradio 界面，端口 7860；镜像只用于本机/内网运行，未推送到任何公共镜像仓库。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
+镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，含两个权重约 3.9 GB），容器内运行同一 Gradio 界面，端口 7860；镜像只用于本机/内网运行，未推送到任何公共镜像仓库。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
 
 ### 4. 复现评估
 

@@ -16,6 +16,8 @@ psutil>=5.9
 PyYAML>=6.0
 requests>=2.28
 tqdm>=4.64
+ipython>=8          # yolov5/utils/general.py 模块级导入
+GitPython>=3.1      # 训练日志 / git 状态检查
 
 # Gradio 交互界面
 gradio>=5,<6

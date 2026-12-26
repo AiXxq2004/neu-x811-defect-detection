@@ -336,7 +336,7 @@ def build_ui():
             "<span style='font-size:12.5px;color:#7A828E'>"
             "口径：L320 输入（原图长边缩放到 320，四周补 16px 灰边后为 352×352）· 融合前 NMS IoU 0.60 · "
             "WBF 聚簇 IoU 0.55 · 测试集 mAP50 76.34 / mAP50-95 40.84（双模型融合，180 张 / 429 框）。"
-            "首次加载需要几秒；CPU 也可运行，单张约 0.9–1.8 s。"
+            "首次加载需要几秒；CPU 也可运行（2 核容器内单张约 2.8–3 s，多核更快）。"
             "</span>")
 
         inputs = [img_in, mode, s_craz, s_other]
