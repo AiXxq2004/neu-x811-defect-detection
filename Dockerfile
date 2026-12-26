@@ -15,9 +15,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# OpenCV 运行库 + torch CPU 线程库
+# OpenCV 运行库 + torch CPU 线程库 + git（拉取 YOLOv5 源码用）
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 git \
     && rm -rf /var/lib/apt/lists/*
 
 # 先装 CPU 版 torch / torchvision，避免拉取 CUDA 大包
@@ -32,9 +32,12 @@ RUN pip install -r requirements.txt
 
 # 只拷贝推理所需代码、示例图与发布权重
 COPY project_scripts ./project_scripts
-COPY yolov5 ./yolov5
 COPY examples ./examples
 COPY weights/trained/*.pt ./weights/trained/
+
+# YOLOv5 v7.0 推理框架源码（不入库，构建时从上游拉取固定版本）
+RUN git clone --depth 1 --branch v7.0 https://github.com/ultralytics/yolov5.git /app/yolov5 \
+    && rm -rf /app/yolov5/.git
 
 RUN useradd --create-home --uid 1000 appuser && chown -R appuser:appuser /app
 USER appuser

@@ -49,7 +49,15 @@
 
 ## 快速开始
 
-### 1. 获取权重
+### 1. 获取 YOLOv5 v7.0 源码（推理框架，不入库）
+
+模型代码依赖 YOLOv5 v7.0 作为推理/训练框架，上游源码不提交到本仓库（本地若已有 `yolov5/` 目录且与 v7.0 一致，可直接跳过）：
+
+```bash
+git clone --depth 1 --branch v7.0 https://github.com/ultralytics/yolov5.git yolov5
+```
+
+### 2. 获取权重
 
 权重不提交到 Git（单文件约 173 MB），请从 [Release v1.0.0](https://github.com/AiXxq2004/neu-x811-defect-detection/releases/tag/v1.0.0) 下载，放到 `weights/trained/`：
 
@@ -63,7 +71,7 @@ gh release download v1.0.0 -R AiXxq2004/neu-x811-defect-detection -D weights/tra
 # 或手动把两个 .pt 放进 weights/trained/
 ```
 
-### 2. 本地运行 Gradio 界面
+### 3. 本地运行 Gradio 界面
 
 ```bash
 pip install -r requirements.txt        # torch / torchvision 按本机 CUDA 或 CPU 版本安装
@@ -82,10 +90,10 @@ python project_scripts/predict_b.py --source examples/crazing_11.jpg --out resul
 python project_scripts/predict_b.py --source examples/crazing_11.jpg --conf-crazing 0.06   # 龟裂更高召回
 ```
 
-### 3. Docker
+### 4. Docker
 
 ```bash
-# 在项目根目录构建（需先按第 1 步准备权重）
+# 在项目根目录构建（需先按第 2 步准备权重；构建时会自动拉取 YOLOv5 v7.0 源码）
 docker build -t neu-x811-defect-detection:latest .
 # 运行后打开 http://127.0.0.1:7860
 docker run --rm -p 7860:7860 neu-x811-defect-detection:latest
@@ -93,7 +101,7 @@ docker run --rm -p 7860:7860 neu-x811-defect-detection:latest
 
 镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，含两个权重约 3.9 GB），容器内运行同一 Gradio 界面，端口 7860；镜像只用于本机/内网运行，未推送到任何公共镜像仓库。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
 
-### 4. 复现评估
+### 5. 复现评估
 
 仓库不含 NEU-DET 数据。请从东北大学 NEU-DET 公开页面或 Kaggle 下载解压为 `datasets/NEU-DET/raw/NEU-DET/{IMAGES,ANNOTATIONS}`，然后：
 
@@ -128,8 +136,8 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 │   ├── reanno_check.py         龟裂重标小样本核对工具
 │   ├── diag_map.py / cr7_generalize.py / cr7_compare.py / sweep 相关历史消融脚本
 │   └── ...
-├── yolov5/                     YOLOv5 v7.0 源码（GPL-3.0）
-├── yolov5x_811/                魔搭 DSW-CPU 训练 / 微调 / 打包脚本与说明
+├── yolov5/                     YOLOv5 v7.0 框架源码（上游获取，不入 Git；Docker 构建时自动拉取）
+├── yolov5x_811/                本项目的训练 / 微调 / 推理 / 打包脚本与说明
 │   ├── run.py / finetune.py / prepare.py
 │   ├── start.sh / start_ft.sh / start_b.sh
 │   └── README_FT.md

@@ -15,6 +15,7 @@ docs
 data
 模型指标对比汇报
 project_configs
+yolov5
 yolov5x_811
 weights/*.pt
 

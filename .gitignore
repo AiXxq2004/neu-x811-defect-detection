@@ -11,6 +11,9 @@ runs/
 weights/trained/*.pt
 *.zip
 
+# 第三方推理框架源码：不入库，见 README「快速开始 → 1. 获取 YOLOv5 源码」（Docker 构建时自动拉取）
+yolov5/
+
 # 工具 / IDE
 .idea/
 .vscode/
