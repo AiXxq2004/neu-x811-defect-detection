@@ -102,6 +102,18 @@ python project_scripts/predict_b.py --source examples/crazing_11.jpg --conf-craz
 
 ### 4. Docker
 
+**方式一：直接拉取已构建镜像（Docker Hub）**
+
+```bash
+docker pull aicbl01ai/neu-x811-defect-detection:latest
+# 运行后打开 http://127.0.0.1:7860
+docker run --rm -p 7860:7860 aicbl01ai/neu-x811-defect-detection:latest
+```
+
+Docker Hub 地址：https://hub.docker.com/r/aicbl01ai/neu-x811-defect-detection （标签 `latest` 与 `v1.0.0` 指向同一镜像，amd64/linux；由 GitHub Actions 自动构建推送，工作流见 `.github/workflows/docker-publish.yml`）。
+
+**方式二：本地构建**
+
 ```bash
 # 在项目根目录构建（需先按第 2 步准备权重；构建时会自动拉取 YOLOv5 v7.0 源码）
 docker build -t neu-x811-defect-detection:latest .
@@ -109,7 +121,7 @@ docker build -t neu-x811-defect-detection:latest .
 docker run --rm -p 7860:7860 neu-x811-defect-detection:latest
 ```
 
-镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，含两个权重约 3.9 GB），容器内运行同一 Gradio 界面，端口 7860；镜像只用于本机/内网运行，未推送到任何公共镜像仓库。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
+镜像为 CPU 版（`python:3.10-slim` + CPU 版 torch，含两个权重；压缩后约 1 GB），容器内运行同一 Gradio 界面，端口 7860、非 root 用户。需要 GPU 时可改用 CUDA 基础镜像并安装对应 CUDA 版 torch/torchvision，`--gpus all` 运行即可，代码无需改动。
 
 ### 5. 复现评估
 
@@ -130,6 +142,7 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 ├── README.md
 ├── LICENSE                     GPL-3.0（继承自 YOLOv5）
 ├── Dockerfile / .dockerignore
+├── .github/workflows/docker-publish.yml   CI：构建并推送镜像到 Docker Hub
 ├── requirements.txt
 ├── data/split.csv              固定 8:1:1 划分（1440 / 180 / 180）
 ├── examples/                   六类缺陷示例图（来自测试集）
