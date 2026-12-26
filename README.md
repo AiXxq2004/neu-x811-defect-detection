@@ -151,7 +151,7 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 ├── weights/
 │   ├── README.md               权重说明与下载方式
 │   └── trained/                发布权重放置目录（.pt 不入 Git，从 Release 下载）
-├── project_scripts/            推理 / 评估 / 数据与绘图脚本（19 个 .py）
+├── project_scripts/            推理 / 评估 / 数据与绘图脚本（17 个 .py）
 │   ├── app_gradio.py           Gradio 交互界面
 │   ├── predict_b.py            方案B / 单模型命令行推理与 --verify 复现
 │   ├── ensemble_eval.py        按类阈值 / WBF / 翻转 TTA 融合评估
@@ -161,7 +161,7 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 │   ├── plot_model_metrics.py / plot_model_metrics_ppt.py / plot_progress.py   折线图与进度图
 │   ├── inspect_dataset.py / visualize_labels.py / reanno_check.py   数据核对与可视化
 │   ├── modelscope_run.py / monitor_cloud.py / train_baseline.py   云端训练辅助
-│   └── diag_map.py / cr7_generalize.py / cr7_compare.py   历史消融脚本
+│   └── diag_map.py             历史 mAP 诊断脚本
 ├── yolov5x_811/                本项目的训练 / 微调 / 推理 / 打包脚本与说明
 │   ├── run.py / finetune.py / prepare.py / augment_ft.py
 │   ├── hyp.neu.yaml / hyp.neu_aug.yaml / requirements-cloud.txt
@@ -181,11 +181,11 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
     └── history/                过程记录（交接文档、讲解页、验证记录、evidence/ 截图等）
 ```
 
-> 说明：`yolov5/`（YOLOv5 v7.0 推理框架源码）**不在本仓库中**，按「快速开始」第 1 步克隆到本地即可（Docker 构建时也会自动拉取）。历史消融脚本（如 `diag_map.py`、`cr7_*.py`、`sweep_infer.py` 中的 ft1/v2 权重）默认指向未随仓库分发的历史实验权重，仅作方法参考，需用参数显式指定权重路径。`docs/history/` 中的记录保留了当时的相对链接，指向已归档的实验目录。
+> 说明：`yolov5/`（YOLOv5 v7.0 推理框架源码）**不在本仓库中**，按「快速开始」第 1 步克隆到本地即可（Docker 构建时也会自动拉取）。历史消融脚本（如 `diag_map.py`、`sweep_infer.py` 中的 ft1/v2 权重）默认指向未随仓库分发的历史实验权重，仅作方法参考，需用参数显式指定权重路径。`docs/history/` 中的记录保留了当时的相对链接，指向已归档的实验目录。
 
 ## 数据与训练
 
-- **数据**：NEU-DET（东北大学，6 类热轧带钢表面缺陷，各 300 张，共 1800 张）。另有 CR7-DET（泛化验证）与 Severstal（仅做过适配性评估，结论为不直接混训、可用于负样本挖掘）——三者均不随仓库分发。
+- **数据**：仅使用 NEU-DET（东北大学，6 类热轧带钢表面缺陷，各 300 张，共 1800 张）；数据不随仓库分发，获取方式见「快速开始 → 5. 复现评估」。
 - **训练环境**：魔搭 ModelScope DSW-CPU 实例（约 86.2M 参数、51.2 GFLOPs），流程见 [docs/ModelScope.md](docs/ModelScope.md) 与 [yolov5x_811/README_FT.md](yolov5x_811/README_FT.md)。
 - **实验路线**（共 9 组）：e10 / e20 / e40 轮数对照 → 龟裂微调（ft1、v2）→ 增强与 mosaic（aug_e40、mosaic02）→ 416 输入微调 `x416_ft_v2` → 龟裂 2 倍过采样 8 轮微调 `x416_ft_crazing` → 推理端按类阈值 / 翻转 TTA / WBF / 双模型融合。
 - **发布权重**：只发布构成最优融合的两个模型；其余实验的结果与报告保留在 `results/` 中，完整训练日志与权重未随仓库分发。
@@ -196,6 +196,7 @@ python project_scripts/predict_b.py --verify test --device 0     # 方案B 复�
 - 麻点表面（pitted_surface）在双模型融合后 AP50 回落约 3 个百分点。
 - 类别极不平衡（斑点/划痕易、龟裂/轧入氧化皮难），模型面向研究与课程实验，不宜直接作为产线质检依据。
 - 输入规范为 NEU-DET 的 200×200 灰度钢材表面图；其他分辨率图片也可推理，但分布差异会影响效果。
+- 项目仅使用 NEU-DET 单一数据集完成训练与评估，未在其他钢材表面缺陷数据集上训练或测试，跨产线/跨成像条件的泛化能力未验证。
 
 ## 许可与致谢
 
