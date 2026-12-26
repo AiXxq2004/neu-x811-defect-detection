@@ -1,0 +1,55 @@
+name: Docker Publish
+
+# 在 GitHub Actions 的机器上构建并推送到 Docker Hub（上传带宽远好于本机代理）
+# 触发方式：Actions 页面手动 Run workflow，或推送 v* 标签
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+env:
+  IMAGE_NAME: aicbl01ai/neu-x811-defect-detection
+  WEIGHT_V2_SHA256: e524fb4ebb5debd7308f09375eef887bc3fef56b2aeb11a7212184e7f8c7bfa2
+  WEIGHT_CRAZING_SHA256: b02f17f176ce1c40b9445fb8c9fdc5e477b237334f95527131f10f09cda0bea4
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download weights from GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p weights/trained
+          gh release download v1.0.0 -R "$GITHUB_REPOSITORY" -D weights/trained \
+            --pattern "x416_ft_v2.pt" --pattern "x416_ft_crazing.pt" --clobber
+          echo "${WEIGHT_V2_SHA256}  weights/trained/x416_ft_v2.pt" | sha256sum -c -
+          echo "${WEIGHT_CRAZING_SHA256}  weights/trained/x416_ft_crazing.pt" | sha256sum -c -
+          ls -lh weights/trained
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:v1.0.0
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

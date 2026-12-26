@@ -30,16 +30,19 @@ RUN pip install --no-cache-dir \
 COPY requirements.txt ./
 RUN pip install -r requirements.txt
 
+# 提前创建非 root 用户，后续 COPY 直接 --chown，避免 chown -R 生成整份重复层（约 320MB）
+RUN useradd --create-home --uid 1000 appuser
+
 # 只拷贝推理所需代码、示例图与发布权重
-COPY project_scripts ./project_scripts
-COPY examples ./examples
-COPY weights/trained/*.pt ./weights/trained/
+COPY --chown=appuser:appuser project_scripts ./project_scripts
+COPY --chown=appuser:appuser examples ./examples
+COPY --chown=appuser:appuser weights/trained/*.pt ./weights/trained/
 
 # YOLOv5 v7.0 推理框架源码（不入库，构建时从上游拉取固定版本）
 RUN git clone --depth 1 --branch v7.0 https://github.com/ultralytics/yolov5.git /app/yolov5 \
-    && rm -rf /app/yolov5/.git
+    && rm -rf /app/yolov5/.git \
+    && chown -R appuser:appuser /app/yolov5
 
-RUN useradd --create-home --uid 1000 appuser && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 7860
